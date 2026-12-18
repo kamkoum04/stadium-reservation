@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  /* Color system: Cobalt on Cream — one accent, locked. */
+  --color-ink: #0b0f1a;
+  --color-paper: #f6f5f0;
+  --color-paper-2: #ecebe4;
+  --color-line: #1f2330;
+  --color-mute: #6b6f7a;
+  --color-cobalt: #1b3aff;
+  --color-cobalt-soft: #4257ff;
+  --color-amber: #f4a300;
+  --color-emerald: #008f5a;
+  --color-rose: #c52049;
+
+  /* Type — Geist only, no Inter, no Fraunces */
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* Single radius scale — shape consistency lock */
+  --radius-card: 16px;
+  --radius-input: 10px;
+  --radius-pill: 999px;
+}
+
+html, body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--color-ink); color: var(--color-paper); }
+
+/* Eyebrow — used MAX once per 3 sections (taste-skill 4.7). */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-mute);
+}
+
+/* Buttons — full contrast, single shape language */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  font-weight: 500;
+  border-radius: var(--radius-pill);
+  transition: transform 120ms ease, background 120ms ease, color 120ms ease;
+  white-space: nowrap;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--color-ink); color: var(--color-paper); }
+.btn-primary:hover { background: var(--color-cobalt); }
+.btn-ghost { background: transparent; color: var(--color-ink); border: 1px solid var(--color-ink); }
+.btn-ghost:hover { background: var(--color-ink); color: var(--color-paper); }
+.btn-cobalt { background: var(--color-cobalt); color: white; }
+.btn-cobalt:hover { background: var(--color-cobalt-soft); }
+.btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+
+/* Form inputs — label above, no placeholder-as-label, WCAG-AA placeholders */
+.field { display: flex; flex-direction: column; gap: 0.5rem; }
+.field label { font-size: 13px; font-weight: 500; color: var(--color-ink); }
+.field input, .field select, .field textarea {
+  background: white;
+  border: 1px solid #d6d3c8;
+  border-radius: var(--radius-input);
+  padding: 0.75rem 0.9rem;
+  font-size: 15px;
+  color: var(--color-ink);
+  outline: none;
+}
+.field input::placeholder, .field textarea::placeholder { color: #8b8b85; }
+.field input:focus, .field select:focus, .field textarea:focus {
+  border-color: var(--color-ink);
+  box-shadow: 0 0 0 3px rgba(11,15,26,0.08);
+}
+.field .err { color: var(--color-rose); font-size: 12px; }
+
+/* Card — single 16px radius */
+.card {
+  background: white;
+  border: 1px solid #e6e3d8;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+/* Subtle grid pattern background (hero ornament) */
+.grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(11,15,26,0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11,15,26,0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
